@@ -9,7 +9,7 @@ import {createElement} from 'utilities/dom';
 
 import THEME_CSS_URL from 'site/styles/theme.scss';
 
-const BAD_ROUTES = ['product'];
+const BAD_ROUTES = ['product', 'prime'];
 
 
 export default class ThemeEngine extends Module {
