@@ -3,6 +3,7 @@
 		<term-editor
 			:term="default_term"
 			:colored="item.colored"
+			:words="item.words"
 			:removable="item.removable"
 			:adding="true"
 			@save="new_term"
@@ -17,6 +18,7 @@
 				:key="term.id"
 				:term="term.v"
 				:colored="item.colored"
+				:words="item.words"
 				:removable="item.removable"
 				@remove="remove(term)"
 				@save="save(term, $event)"

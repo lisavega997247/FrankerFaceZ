@@ -44,7 +44,7 @@
 				>
 					<option value="text">{{ t('setting.terms.type.text', 'Text') }}</option>
 					<option value="glob">{{ t('setting.terms.type.glob', 'Glob') }}</option>
-					<option value="regex">{{ t('setting.terms.type.regex-word', 'Regex (Word)') }}</option>
+					<option v-if="words" value="regex">{{ t('setting.terms.type.regex-word', 'Regex (Word)') }}</option>
 					<option value="raw">{{ t('setting.terms.type.regex', 'Regex') }}</option>
 				</select>
 			</div>
@@ -137,6 +137,10 @@ let id = 0;
 export default {
 	props: {
 		term: Object,
+		words: {
+			type: Boolean,
+			default: true
+		},
 		colored: {
 			type: Boolean,
 			default: false
