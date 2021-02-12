@@ -53,7 +53,6 @@ export default class Player extends Module {
 		this.inject('settings');
 
 		this.inject('site.fine');
-		this.inject('site.web_munch');
 		this.inject('site.css_tweaks');
 		this.inject('site.router');
 
@@ -91,6 +90,15 @@ export default class Player extends Module {
 
 
 		// Settings
+
+		this.settings.add('player.embed-metadata', {
+			default: true,
+			ui: {
+				path: 'Player > General >> Embed and Popout',
+				title: 'Show metadata when mousing over the player.',
+				component: 'setting-check-box'
+			}
+		});
 
 		if ( HAS_COMPRESSOR ) {
 			this.settings.add('player.compressor.enable', {
@@ -1207,8 +1215,14 @@ export default class Player extends Module {
 
 		let comp = video._ffz_compressor;
 		if ( ! comp ) {
-			const ctx = video._ffz_context = new AudioContext(),
-				src = video._ffz_source = ctx.createMediaElementSource(video);
+			const ctx = new AudioContext();
+			if ( ctx.state === 'suspended' ) {
+				this.log.info('Aborting due to browser auto-play policy.');
+				return;
+			}
+
+			video._ffz_context = ctx;
+			const src = video._ffz_source = ctx.createMediaElementSource(video);
 
 			src.connect(ctx.destination);
 
