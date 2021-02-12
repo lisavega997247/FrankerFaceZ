@@ -68,17 +68,17 @@ class FrankerFaceZ extends Module {
 		// Startup
 		// ========================================================================
 
-		this.discoverModules();
+		this.discoverModules()
+			.then(() => this.enable())
+			.then(() => this.enableInitialModules()).then(() => {
+				const duration = performance.now() - start_time;
+				this.core_log.info(`Initialization complete in ${duration.toFixed(5)}ms.`);
+				this.log.init = false;
 
-		this.enable().then(() => this.enableInitialModules()).then(() => {
-			const duration = performance.now() - start_time;
-			this.core_log.info(`Initialization complete in ${duration.toFixed(5)}ms.`);
-			this.log.init = false;
-
-		}).catch(err => {
-			this.core_log.error('An error occurred during initialization.', err);
-			this.log.init = false;
-		});
+			}).catch(err => {
+				this.core_log.error('An error occurred during initialization.', err);
+				this.log.init = false;
+			});
 	}
 
 	static get() {
@@ -132,9 +132,10 @@ ${typeof x[1] === 'string' ? x[1] : JSON.stringify(x[1], null, 4)}`).join('\n\n'
 	// Modules
 	// ========================================================================
 
-	discoverModules() {
-		const ctx = require.context('src/modules', true, /(?:^(?:\.\/)?[^/]+|index)\.jsx?$/),
-			modules = this.populate(ctx, this.core_log);
+	async discoverModules() {
+		// TODO: Actually do async modules.
+		const ctx = await require.context('src/modules', true, /(?:^(?:\.\/)?[^/]+|index)\.jsx?$/ /*, 'lazy-once' */);
+		const modules = this.populate(ctx, this.core_log);
 
 		this.core_log.info(`Loaded descriptions of ${Object.keys(modules).length} modules.`);
 	}
